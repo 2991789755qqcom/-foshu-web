@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的大学 | 佛山大学24教育技术学</title>
+    <link rel="stylesheet" href="素材/fonts/iconfont.css">
+    <style>
+        @font-face {
+            font-family: "iconfont";
+            src: url('素材/fonts/iconfont.eot');
+            src: url('素材/fonts/iconfont.eot?#iefix') format('embedded-opentype'),
+            url('素材/fonts/iconfont.woff') format('woff'),
+            url('素材/fonts/iconfont.ttf') format('truetype'),
+            url('素材/fonts/iconfont.svg#iconfont') format('svg');
+            font-weight: normal;
+            font-style: normal;
+        }
+        .iconfont {
+            font-family: "iconfont" !important;
+            font-size: 16px;
+            font-style: normal;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Microsoft Yahei", sans-serif;
+            background-color: #fff9e8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.2s ease;
+        }
+
+        .video-splash video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main-wrap {
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        header {
+            background: #c81623;
+            color: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .head-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav li a {
+            font-size: 16px;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+        }
+
+        nav li a:hover {
+            color: #ffdd70;
+        }
+
+        nav li a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffdd70;
+            transition: width 0.3s;
+        }
+
+        nav li a:hover::after {
+            width: 100%;
+        }
+
+        .banner {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-slide-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            animation: fadeSwitch 10s infinite;
+        }
+
+        .banner-slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-slide-item:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .banner-slide-item:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        .banner-slide-item:nth-child(3) {
+            animation-delay: 4s;
+        }
+
+        .banner-slide-item:nth-child(4) {
+            animation-delay: 6s;
+        }
+
+        .banner-slide-item:nth-child(5) {
+            animation-delay: 8s;
+        }
+
+        @keyframes fadeSwitch {
+            0% {
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            40% {
+                opacity: 1;
+            }
+            60% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .banner-text-wrap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(180, 20, 30, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 10;
+        }
+
+        .banner-text-wrap h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            animation: moveTop 2s ease;
+            color: #fff8c0;
+        }
+
+        @keyframes moveTop {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .media-box {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            z-index: 11;
+        }
+
+        audio {
+            border-radius: 8px;
+        }
+
+        .title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 26px;
+            color: #c81623;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .video-section {
+            background: #fff;
+            padding: 40px 0;
+            margin-bottom: 60px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #ffddb0;
+        }
+
+        .video-box {
+            width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .video-box video {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .video-box p {
+            margin-top: 15px;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .news-wrap {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .table-box {
+            width: 55%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        th,
+        td {
+            border: 1px solid #eee;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #c81623;
+            color: #ffdd70;
+        }
+
+        .list-box {
+            width: 40%;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .list-box h3 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #c81623;
+            margin-bottom: 15px;
+        }
+
+        .list-box li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .list-box a:hover {
+            color: #c81623;
+        }
+
+        .card-wrap {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px #ffddb0;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px #ffc880;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-text {
+            padding: 20px;
+        }
+
+        .card-text h3 {
+            margin-bottom: 10px;
+            color: #c81623;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .msg-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .form-area {
+            width: 48%;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #ffddb0;
+        }
+
+        .show-area {
+            width: 48%;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #ffddb0;
+        }
+
+        .show-area h3 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #c81623;
+            margin-bottom: 20px;
+        }
+
+        .msg-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .msg-item {
+            padding: 15px;
+            border: 1px solid #ffddb0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transform: translateX(60px);
+            opacity: 0;
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        @keyframes slideIn {
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .msg-name {
+            color: #c81623;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .form-area h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #c81623;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .item {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: border 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #c81623;
+            outline: none;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .submit {
+            background: #c81623;
+            color: #ffdd70;
+        }
+
+        .reset {
+            background: #ffcc50;
+            color: #333;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        footer {
+            background: #990e19;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 80px;
+        }
+
+        footer a {
+            color: #ffdd70;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-splash" id="splashBox">
+        <video id="startVideo" autoplay muted playsinline>
+            <source src="素材/video/fosu.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="main-wrap" id="pageContent">
+        <header>
+            <div class="container head-box">
+                <div class="logo">
+                    <img src="素材/images/校徽.jpg" alt="佛山大学校徽">
+                    <h1>我的大学｜佛山大学</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#top"><i class="iconfont icon-home"></i>首页</a></li>
+                        <li><a href="#campus"><i class="iconfont icon-building"></i>校园风光</a></li>
+                        <li><a href="#course"><i class="iconfont icon-book"></i>专业课程</a></li>
+                        <li><a href="#class"><i class="iconfont icon-group"></i>班级日常</a></li>
+                        <li><a href="#club"><i class="iconfont icon-activity"></i>社团活动</a></li>
+                        <li><a href="#promo"><i class="iconfont icon-video"></i>佛大宣传片</a></li>
+                        <li><a href="#msg"><i class="iconfont icon-message"></i>留言注册</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div id="top"></div>
+
+        <section class="banner">
+            <div class="banner-slide-item">
+                <img src="素材/images/正门.jpg" alt="佛大正门">
+            </div>
+            <div class="banner-slide-item">
+                <img src="素材/images/建筑3.jpg" alt="C4教学楼">
+            </div>
+            <div class="banner-slide-item">
+                <img src="素材/images/建筑4.jpg" alt="佛大标语墙">
+            </div>
+            <div class="banner-slide-item">
+                <img src="素材/images/建筑6.jpg" alt="校园湖景">
+            </div>
+            <div class="banner-slide-item">
+                <img src="素材/images/建筑7.jpg" alt="钟楼紫荆花">
+            </div>
+
+            <div class="banner-text-wrap">
+                <h2>青春正好，我的大学时光</h2>
+                <p>24教育技术学师范邹倚嵋个人展示主页</p>
+                <div class="media-box">
+                    <audio id="bgMusic" controls>
+                        <source src="素材/audio/fosu xiaoge.mp3" type="audio/mpeg">
+                        您的浏览器不支持音频播放
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <h2 class="title" id="course"><i class="iconfont icon-calendar"></i>校园资讯 & 课程表</h2>
+            <div class="news-wrap">
+                <div class="table-box">
+                    <table>
+                        <tr>
+                            <th>星期</th>
+                            <th>上午1-2节</th>
+                            <th>下午3-4节</th>
+                            <th>晚上5-6节</th>
+                        </tr>
+                        <tr>
+                            <td>周一</td>
+                            <td>Web前端设计</td>
+                            <td>开源智能硬件</td>
+                            <td>自习</td>
+                        </tr>
+                        <tr>
+                            <td>周二</td>
+                            <td>教学数据分析</td>
+                            <td>数据库原理与应用</td>
+                            <td>社团例会</td>
+                        </tr>
+                        <tr>
+                            <td>周三</td>
+                            <td>三维建模与动画设计</td>
+                            <td>自由活动</td>
+                            <td>选修课</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="list-box">
+                    <h3><i class="iconfont icon-notice"></i>学院最新通知</h3>
+                    <ul>
+                        <li><i class="iconfont icon-right"></i><a href="#">1. 期末作品7月3日前提交学习通</a></li>
+                        <li><i class="iconfont icon-right"></i><a href="#">2. 校园摄影大赛开始征稿</a></li>
+                        <li><i class="iconfont icon-right"></i><a href="#">3. 图书馆暑期开放时间通知</a></li>
+                        <li><i class="iconfont icon-right"></i><a href="#">4. 教育技术专业实训安排</a></li>
+                        <li><i class="iconfont icon-right"></i><a href="#">5. 毕业生校园开放日活动</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="title" id="campus"><i class="iconfont icon-scenery"></i>多彩校园生活</h2>
+            <div class="card-wrap">
+                <div class="card" id="class">
+                    <img src="素材/images/标志性建筑1.jpg" alt="校园场馆">
+                    <div class="card-text">
+                        <h3><i class="iconfont icon-class"></i>班级学习日常</h3>
+                        <p>课堂小组研讨、实训上机、期末复习，和同学们一起成长进步，夯实教育技术专业基础。</p>
+                    </div>
+                </div>
+                <div class="card" id="club">
+                    <img src="素材/images/标志性建筑2.jpg" alt="钟楼教学楼">
+                    <div class="card-text">
+                        <h3><i class="iconfont icon-team"></i>社团实践活动</h3>
+                        <p>新媒体社团、摄影社团、支教志愿活动，锻炼实践能力，丰富课余校园生活。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="素材/images/校门.jpg" alt="佛大校门">
+                    <div class="card-text">
+                        <h3><i class="iconfont icon-school"></i>美丽佛大校园</h3>
+                        <p>校园风光优美，教学楼、图书馆、运动场一应俱全，记录四年青春校园时光。</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="title" id="promo"><i class="iconfont icon-video"></i>佛大宣传片</h2>
+            <section class="video-section">
+                <div class="video-box">
+                    <video controls>
+                        <source src="素材/video/佛大宣传片（202601版）.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放
+                    </video>
+                    <p>佛山大学宣传片，记录校园风景与青春成长。</p>
+                </div>
+            </section>
+
+            <h2 class="title" id="msg"><i class="iconfont icon-write"></i>在线留言交流</h2>
+            <div class="msg-container">
+                <div class="form-area">
+                    <h3><i class="iconfont icon-form"></i>留言填写</h3>
+                    <form id="msgForm">
+                        <div class="item">
+                            <label><i class="iconfont icon-user"></i>姓名</label>
+                            <input type="text" id="inputName" placeholder="请输入姓名" required>
+                        </div>
+                        <div class="item">
+                            <label><i class="iconfont icon-id"></i>学号</label>
+                            <input type="text" id="inputId" placeholder="请输入学号" required>
+                        </div>
+                        <div class="item">
+                            <label><i class="iconfont icon-major"></i>专业班级</label>
+                            <input type="text" id="inputClass" placeholder="24教育技术学师范" required>
+                        </div>
+                        <div class="item">
+                            <label><i class="iconfont icon-edit"></i>留言内容</label>
+                            <textarea id="inputText" rows="4" placeholder="写下你的校园感想" required></textarea>
+                        </div>
+                        <div class="btn-group">
+                            <button type="submit" class="submit">
+                                <i class="iconfont icon-send"></i>提交留言
+                            </button>
+                            <button type="reset" class="reset">
+                                <i class="iconfont icon-empty"></i>清空重填
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="show-area">
+                    <h3><i class="iconfont icon-chat"></i>大家的留言</h3>
+                    <div class="msg-list" id="msgBox"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>佛山大学24教育技术学师范邹倚嵋 | 《Web前端设计》期末作品</p>
+            <p>©2026 我的大学个人主页 | 校内相关链接：<a href="https://www.fosu.edu.cn/">佛山大学官网</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const startVideo = document.getElementById('startVideo');
+        const splashBox = document.getElementById('splashBox');
+        const pageContent = document.getElementById('pageContent');
+        const bgMusic = document.getElementById('bgMusic');
+
+        startVideo.addEventListener('ended', function () {
+            splashBox.style.opacity = '0';
+            setTimeout(() => {
+                splashBox.style.display = 'none';
+            }, 1200);
+            pageContent.style.opacity = '1';
+            setTimeout(() => {
+                bgMusic.play();
+            }, 1300);
+        });
+
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetEl = document.querySelector(targetId);
+
+                if (!targetEl) return;
+
+                const winHeight = window.innerHeight;
+                const elTop = targetEl.getBoundingClientRect().top + window.scrollY;
+                const elHeight = targetEl.offsetHeight;
+
+                const scrollTop = elTop - winHeight / 2 + elHeight / 2;
+
+                window.scrollTo({
+                    top: scrollTop,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        const form = document.getElementById('msgForm');
+        const msgBox = document.getElementById('msgBox');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('inputName').value;
+            const id = document.getElementById('inputId').value;
+            const cls = document.getElementById('inputClass').value;
+            const text = document.getElementById('inputText').value;
+
+            const item = document.createElement('div');
+            item.className = 'msg-item';
+            item.innerHTML = `
+                <div class="msg-name">${name}（${id}｜${cls}）</div>
+                <div class="msg-content">${text}</div>
+            `;
+
+            msgBox.prepend(item);
+            form.reset();
+        });
+    </script>
+</body>
+</html>
